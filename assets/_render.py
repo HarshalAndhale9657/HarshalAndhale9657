@@ -279,7 +279,7 @@ def button(theme, kind):
 
 def principles(theme):
     cv = Canvas(W, 10, theme, "How I work: " + " ".join(p[0] for p in PRINCIPLES))
-    y0 = header(cv, "01", "How I work", "Principles, with receipts")
+    y0 = header(cv, "03", "How I work", "Principles, with receipts")
     cw, pad = W / 2, 40
     top = y0
     for r in range(2):
@@ -351,7 +351,7 @@ def experience(theme):
 
 def work_header(theme):
     cv = Canvas(W, 72, theme, "Selected work")
-    header(cv, "03", "Selected work", "Flagship projects")
+    header(cv, "01", "Selected work", "Flagship projects")
     return cv
 
 

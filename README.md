@@ -22,22 +22,6 @@
 <br><br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/principles.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/light/principles.svg">
-  <img src="assets/dark/principles.svg" width="100%" alt="How I work. Prove it, don't claim it: A.E.G.I.S. opens a pull request only after its exploit has actually run and passed a deterministic check. Optimise the real cost: Axiom picks its threshold by rupee cost on validation, not by AUC. Know when to abstain: Second Brain answers 'Not in your history' when no stored passage reaches 0.25 similarity. Publish the negative result: P.R.I.S.M. v1 scored boundary F1 0.40, near noise, so I published the diagnostic and rebuilt it around source attribution.">
-</picture>
-
-<br><br>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/experience.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/light/experience.svg">
-  <img src="assets/dark/experience.svg" width="100%" alt="Experience. NPTEL Winter Research Intern, IIT Roorkee (Nov to Dec 2026, in person), under Prof. Gaurav Dixit. Software Engineer Intern, Funlingo (Aug 2026 to now): set up automated testing from scratch for a React Chrome extension used by 20K+ learners, with 2,700+ Vitest unit tests, Playwright end-to-end tests and CI on every pull request; added Tubi, Bilibili and TED; fixed a stored XSS; cut the package from 22.5 to 6.25 MiB. LLM Post-Training Intern, Ethara AI (Feb to May 2026): SFT and DPO. ML Engineer Intern, Labmentix (Dec 2025 to Feb 2026): ML pipelines and recommenders. B.E. Computer Science, D. Y. Patil Institute of Technology, 2024 to 2028, CGPA 8.93.">
-</picture>
-
-<br><br>
-
-<picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/dark/work.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/light/work.svg">
   <img src="assets/dark/work.svg" width="100%" alt="Selected work">
@@ -72,7 +56,23 @@ Live demos&nbsp; → &nbsp;<a href="https://anvil-aegis.vercel.app"><b>A.E.G.I.S
 
 </details>
 
-<br>
+<br><br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/experience.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/light/experience.svg">
+  <img src="assets/dark/experience.svg" width="100%" alt="Experience. NPTEL Winter Research Intern, IIT Roorkee (Nov to Dec 2026, in person), under Prof. Gaurav Dixit. Software Engineer Intern, Funlingo (Aug 2026 to now): set up automated testing from scratch for a React Chrome extension used by 20K+ learners, with 2,700+ Vitest unit tests, Playwright end-to-end tests and CI on every pull request; added Tubi, Bilibili and TED; fixed a stored XSS; cut the package from 22.5 to 6.25 MiB. LLM Post-Training Intern, Ethara AI (Feb to May 2026): SFT and DPO. ML Engineer Intern, Labmentix (Dec 2025 to Feb 2026): ML pipelines and recommenders. B.E. Computer Science, D. Y. Patil Institute of Technology, 2024 to 2028, CGPA 8.93.">
+</picture>
+
+<br><br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/principles.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/light/principles.svg">
+  <img src="assets/dark/principles.svg" width="100%" alt="How I work. Prove it, don't claim it: A.E.G.I.S. opens a pull request only after its exploit has actually run and passed a deterministic check. Optimise the real cost: Axiom picks its threshold by rupee cost on validation, not by AUC. Know when to abstain: Second Brain answers 'Not in your history' when no stored passage reaches 0.25 similarity. Publish the negative result: P.R.I.S.M. v1 scored boundary F1 0.40, near noise, so I published the diagnostic and rebuilt it around source attribution.">
+</picture>
+
+<br><br>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/dark/recognition.svg">
