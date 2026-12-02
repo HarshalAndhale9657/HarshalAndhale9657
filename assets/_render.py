@@ -17,11 +17,11 @@ CARD_W = 500      # project cards sit two to a row
 # ════════════════════════════════════════════════════════════════════════════
 
 METRICS = [
-    ("20K+", "Active users", "on the extension I ship"),
     ("4", "Internships", "Industry and research"),
     ("Winner", "DEVCLASH 2026", "National-level hackathon"),
     ("Top 2%", "NPTEL · LLMs", "IIT Delhi · AIR under 100"),
     ("Top 600", "Amazon ML Challenge", "of 1 lakh+ teams"),
+    ("2,700+", "Unit tests", "written at Funlingo"),
 ]
 
 PRINCIPLES = [
@@ -162,8 +162,8 @@ def hero(theme):
     H = 508
     cv = Canvas(W, H, theme, "Harshal Andhale — AI Engineer. LLM post-training, agentic systems "
                 "and retrieval. Software Engineer Intern at Funlingo, NPTEL research intern at IIT "
-                "Roorkee. 20K+ users, 4 internships, DEVCLASH 2026 winner, NPTEL LLMs top 2%, "
-                "Amazon ML Challenge top 600.")
+                "Roorkee. 4 internships, DEVCLASH 2026 winner, NPTEL LLMs top 2%, Amazon ML "
+                "Challenge top 600, 2,700+ unit tests written at Funlingo.")
     t = cv.t
     cv.defs += [
         '<pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">'
@@ -202,7 +202,7 @@ def hero(theme):
     cv.circle(X + 4, ny - 4.5, 4, "live")
     x = X + 18
     x += cv.text(x, ny, "NOW", "mono-md", 11.5, "live", track=1.6) + 14
-    x += cv.text(x, ny, "Software Engineer", "sans-md", 15, "text") + 6
+    x += cv.text(x, ny, "SWE Intern", "sans-md", 15, "text") + 6
     x += cv.text(x, ny, "@ Funlingo", "sans", 15, "text2") + 16
     x += cv.text(x, ny, "/", "sans", 15, "line2") + 16
     x += cv.text(x, ny, "Research Intern", "sans-md", 15, "text") + 6

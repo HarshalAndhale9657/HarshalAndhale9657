@@ -10,7 +10,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/dark/hero.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/light/hero.svg">
-  <img src="assets/dark/hero.svg" width="100%" alt="Harshal Andhale — AI Engineer. LLM post-training, agentic systems and retrieval. Software Engineer Intern at Funlingo, NPTEL research intern at IIT Roorkee.">
+  <img src="assets/dark/hero.svg" width="100%" alt="Harshal Andhale — AI Engineer. LLM post-training, agentic systems and retrieval. SWE Intern at Funlingo, NPTEL research intern at IIT Roorkee.">
 </picture>
 
 <p></p>
