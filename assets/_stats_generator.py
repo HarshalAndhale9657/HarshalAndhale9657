@@ -14,7 +14,7 @@ Run:  GH_TOKEN=<pat> python assets/_stats_generator.py
 import collections, datetime, json, os, sys, urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _design import ATLAS, Canvas, measure, f  # noqa: E402
+from _design import ATLAS, Canvas, measure, wrap, f  # noqa: E402
 
 USER = "HarshalAndhale9657"
 SINCE = datetime.date(2024, 9, 1)
@@ -202,9 +202,90 @@ def panel(theme):
     return cv
 
 
+def panel_m(theme):
+    """One-column version for phones (served by <picture> below 600px)."""
+    W = 440
+    cv = Canvas(W, 10, theme, "GitHub activity for %s: %d contributions since %d, %d pull requests, "
+                "%d repositories, %d active days." % (USER, total, SINCE.year, prs, repos, active))
+    t = cv.t
+    cv.text(0, 33, "06", "mono-md", 11.5, "accent", track=1.2)
+    cv.text(30, 34, "Activity", "serif", 32, "text")
+    cv.hline(0, W, 52, "line2")
+    y, th = 52, 88
+    tiles = [("%s" % format(total, ","), "Contributions since %d" % SINCE.year),
+             ("%d" % prs, "Pull requests"), ("%d" % repos, "Repositories"),
+             ("%d" % active, "Active days")]
+    for i, (n, lab) in enumerate(tiles):
+        r, c = divmod(i, 2)
+        x, ty = (0 if c == 0 else W / 2 + 18), y + r * th
+        cv.text(x, ty + 52, n, "serif", 36, "text")
+        cv.text(x, ty + 74, lab, "mono", 10.5, "text3", track=1.2, upper=True)
+    cv.vline(W / 2, y + 1, y + 2 * th, "line")
+    cv.hline(0, W, y + th, "line")
+    y += 2 * th
+    cv.hline(0, W, y, "line")
+
+    wk = weeks[-26:]
+    gap = 3.0
+    pitch = (W + gap) / len(wk)
+    cell = pitch - gap
+    y += 36
+    seen = set()
+    for i, col in enumerate(wk):
+        m = col[0]
+        if m.day <= 7 and m.month not in seen and i < len(wk) - 2:
+            seen.add(m.month)
+            cv.text(i * pitch, y, m.strftime("%b"), "mono", 10.5, "text3", track=.6, upper=True)
+    y += 12
+    ramp = t["ramp"]
+    for i, col in enumerate(wk):
+        for j, dt in enumerate(col):
+            if dt > today:
+                continue
+            v = days.get(str(dt), 0)
+            cv.add('<rect x="%s" y="%s" width="%s" height="%s" rx="3" fill="%s"><title>%s · %d</title></rect>'
+                   % (f(i * pitch), f(y + j * pitch), f(cell), f(cell), ramp[level(v)], dt, v))
+    y += 7 * pitch - gap + 28
+    cv.text(0, y, "Current streak %dd   ·   Longest %dd" % (streak, best), "mono", 10.5, "text3",
+            track=1, upper=True)
+    cv.text(0, y + 20, "Peak day %d   ·   last 26 weeks" % peak, "mono", 10.5, "text3", track=1,
+            upper=True)
+    y += 44
+    cv.hline(0, W, y, "line")
+
+    y += 36
+    cv.text(0, y, "Languages", "mono-md", 11, "text3", track=1.6, upper=True)
+    cv.text(W, y, "Source only", "mono", 11, "text3", track=1.6, upper=True, anchor="end")
+    y += 18
+    shades = [1, .72, .5, .32, .2]
+    cv.defs.append('<clipPath id="lbm"><rect x="0" y="%s" width="%d" height="8" rx="4"/></clipPath>' % (f(y), W))
+    x = 0
+    for k, (n, v) in enumerate(top):
+        w = W * v / ltot
+        cv.add('<rect x="%s" y="%s" width="%s" height="8" fill="%s" opacity="%s" clip-path="url(#lbm)"/>'
+               % (f(x), f(y), f(w + .5), t["accent"], f(shades[k])))
+        x += w
+    y += 36
+    for k, (n, v) in enumerate(top):
+        r, c = divmod(k, 2)
+        x, yy = c * W / 2, y + r * 26
+        cv.rect(x, yy - 10, 10, 10, 2.5, "accent", extra=' opacity="%s"' % f(shades[k]))
+        x += 18
+        x += cv.text(x, yy, n, "sans-md", 14, "text") + 8
+        cv.text(x, yy, "%.1f%%" % (v / ltot * 100), "mono", 12, "text3")
+    y += ((len(top) + 1) // 2 - 1) * 26 + 32
+    note = ("Jupyter notebooks and markup are excluded: notebook bytes are mostly embedded output, "
+            "not authored code.")
+    for i, ln in enumerate(wrap(note, "sans", 12.5, W)):
+        cv.text(0, y + i * 19, ln, "sans", 12.5, "text3")
+    cv.h = int(y + (len(wrap(note, "sans", 12.5, W)) - 1) * 19 + 12)
+    return cv
+
+
 for th in ("dark", "light"):
     path = panel(th).save("stats.svg")
     print("wrote", path)
+    print("wrote", panel_m(th).save("m/stats.svg"))
 print("  contributions %d | PRs %d | repos %d | active %d | streak %d | best %d | peak %d"
       % (total, prs, repos, active, streak, best, peak))
 print("  langs " + ", ".join("%s %.1f%%" % (n, v / ltot * 100) for n, v in top))

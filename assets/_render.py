@@ -443,6 +443,218 @@ def footer(theme):
 
 
 # ════════════════════════════════════════════════════════════════════════════
+#  MOBILE — one-column versions of the same content, served by <picture> below
+#  600px. Drawn at 440 wide so body text lands at ~13px on a phone instead of ~6px.
+# ════════════════════════════════════════════════════════════════════════════
+
+MW = 440          # mobile panel width
+MCW = 240         # mobile card width (cards still sit two to a row)
+THESIS = ("I build AI systems that have to be right: post-trained models, agents that prove their "
+          "work, and retrieval that knows when to abstain.")
+
+
+def header_m(cv, idx, title):
+    cv.text(0, 33, idx, "mono-md", 11.5, "accent", track=1.2)
+    cv.text(30, 34, title, "serif", 32, "text")
+    cv.hline(0, cv.w, 52, "line2")
+    return 52
+
+
+def pills_m(cv, x0, y, tags, maxw):
+    x = x0
+    for tag in tags:
+        w = measure(tag, "mono", 11.5, .2) + 20
+        if x > x0 and x + w > x0 + maxw:
+            x, y = x0, y + 32
+        cv.pill(x, y, tag, "mono", 11.5, "text3", "line2", h=24, padx=10, track=.2)
+        x += w + 8
+    return y + 24
+
+
+def hero_m(theme):
+    X = 24
+    inner = MW - 2 * X
+    size = 52
+    while measure("Harshal ", "serif", size) + measure("Andhale", "serif-it", size) > inner:
+        size -= 1
+    lines = wrap(THESIS, "sans", 16, inner)
+    y_name, rh = 112, 84
+    y_th = y_name + 42
+    y_now = y_th + (len(lines) - 1) * 24 + 46
+    by = y_now + 24 + 28
+    rows = (len(METRICS) + 1) // 2
+    H = int(by + rows * rh + 6)
+    cv = Canvas(MW, H, theme, "Harshal Andhale — AI Engineer. SWE Intern at Funlingo, NPTEL research "
+                "intern at IIT Roorkee. " + "; ".join("%s %s" % (m[0], m[1]) for m in METRICS) + ".")
+    t = cv.t
+    cv.defs.append('<radialGradient id="glow" cx=".85" cy=".1" r=".7"><stop offset="0" stop-color="%s" '
+                   'stop-opacity="%s"/><stop offset="1" stop-color="%s" stop-opacity="0"/></radialGradient>'
+                   % (t["accent"], t["glow_op"], t["accent"]))
+    cv.frame(14, "bg", "line")
+    cv.add('<rect x=".5" y=".5" width="%d" height="%d" rx="14" fill="url(#glow)"/>' % (MW - 1, H - 1))
+    cv.runs(X, 54, [("AI ENGINEER", "mono-md", 11, "accent", 2),
+                    ("  /  ", "mono", 11, "text3"),
+                    ("POST-TRAINING · AGENTS · RAG", "mono", 11, "text3", 1.4)])
+    cv.runs(X - 2, y_name, [("Harshal ", "serif", size, "text"), ("Andhale", "serif-it", size, "text")])
+    for i, ln in enumerate(lines):
+        cv.text(X, y_th + i * 24, ln, "sans", 16, "text2")
+    cv.add('<circle class="halo" cx="%s" cy="%s" r="4" fill="%s"/>' % (X + 4, y_now - 4.5, t["live"]))
+    cv.circle(X + 4, y_now - 4.5, 4, "live")
+    x0 = X + 18 + cv.text(X + 18, y_now, "NOW", "mono-md", 11, "live", track=1.6) + 12
+    for k, (role, org) in enumerate([("SWE Intern", "@ Funlingo"), ("Research Intern", "@ IIT Roorkee")]):
+        x = x0 + cv.text(x0, y_now + k * 24, role, "sans-md", 14.5, "text") + 6
+        cv.text(x, y_now + k * 24, org, "sans", 14.5, "text2")
+    cv.hline(1, MW - 1, by, "line")
+    half = MW / 2
+    for k, (num, l1, l2) in enumerate(METRICS):
+        r, c = divmod(k, 2)
+        x, top = (X if c == 0 else half + 18), by + r * rh
+        cv.text(x, top + 44, num, "serif", 30, "text")
+        cv.text(x, top + 64, l1, "sans-md", 13, "text")
+        cv.text(x, top + 81, l2, "sans", 11.5, "text3")
+        if r:
+            cv.hline(1, MW - 1, top, "line")
+    full_rows = len(METRICS) // 2
+    cv.vline(half, by + 1, by + full_rows * rh, "line")
+    cv.css += [
+        "@keyframes halo{0%{opacity:.55;transform:scale(1)}100%{opacity:0;transform:scale(3.2)}}",
+        ".halo{transform-box:fill-box;transform-origin:center;animation:halo 2.4s ease-out infinite}",
+        "@media (prefers-reduced-motion:reduce){.halo{animation:none!important;opacity:0}}",
+    ]
+    return cv
+
+
+def principles_m(theme):
+    cv = Canvas(MW, 10, theme, "How I work: " + " ".join("%s %s" % p for p in PRINCIPLES))
+    y = header_m(cv, "03", "How I work")
+    for i, (title, body) in enumerate(PRINCIPLES):
+        y += 38
+        cv.text(0, y, ["I", "II", "III", "IV"][i], "mono-md", 11.5, "accent", track=1.4)
+        cv.text(0, y + 32, title, "serif", 25, "text")
+        last, _ = cv.para(0, y + 60, body, "sans", 15, maxw=MW, lh=23, fill="text2")
+        y = last + 26
+        if i < len(PRINCIPLES) - 1:
+            cv.hline(0, MW, y, "line")
+    cv.h = int(y + 6)
+    return cv
+
+
+def experience_m(theme):
+    cv = Canvas(MW, 10, theme, "Experience: " + "; ".join(
+        "%s, %s (%s)" % (e["role"], e["org"], e["when"]) for e in EXPERIENCE))
+    y = header_m(cv, "02", "Experience")
+    for e in EXPERIENCE + [EDUCATION]:
+        edu = e is EDUCATION
+        y += 38
+        cv.text(0, y, "%s  ·  %s" % (e["when"], e["where"]), "mono", 11, "text3", track=.8, upper=True)
+        if e.get("current"):
+            pw = measure("CURRENT", "mono-md", 10, 1.4) + 18
+            cv.rect(MW - pw - .5, y - 15, pw, 21, 10.5, "none", "accent", 1, ' opacity=".55"')
+            cv.text(MW - pw + 9, y - 4.5 + cap("mono-md", 10) / 2, "CURRENT", "mono-md", 10, "accent",
+                    track=1.4)
+        cv.text(0, y + 34, e["org"], "serif", 27 if not edu else 23, "text")
+        cv.text(0, y + 57, e["role"], "sans", 14.5, "text2")
+        if edu:
+            cv.text(0, y + 80, e["note"], "mono", 11.5, "text3", track=.4)
+            y += 92
+            break
+        last, _ = cv.para(0, y + 86, e["desc"], "sans", 15, maxw=MW, lh=23, fill="text2")
+        y = pills_m(cv, 0, last + 16, e["tags"], MW) + 18
+        cv.hline(0, MW, y, "line")
+    cv.h = int(y + 4)
+    return cv
+
+
+def work_m(theme):
+    cv = Canvas(MW, 62, theme, "Selected work")
+    header_m(cv, "01", "Selected work")
+    return cv
+
+
+def card_m_height():
+    n = max(len(wrap(p["proof"], "sans", 14, MCW - 32)) for p in WORK)
+    return int(112 + (n - 1) * 20 + 20)
+
+
+def card_m(theme, i, p, H):
+    cv = Canvas(MCW, H, theme, "%s — %s %s" % (p["name"], p["desc"], p["proof"]))
+    cv.frame(12, "surface", "line")
+    P = 16
+    cv.text(P, 30, "%02d" % (i + 1), "mono-md", 11, "accent", track=1.2)
+    if p.get("live"):
+        lw = measure("LIVE", "mono-md", 10.5, 1.2)
+        cv.circle(MCW - P - lw - 9, 26.5, 3, "live")
+        cv.text(MCW - P, 30, "LIVE", "mono-md", 10.5, "live", track=1.2, anchor="end")
+    size = 30
+    while measure(p["name"], "serif", size) > MCW - 2 * P:
+        size -= 1
+    cv.text(P - 1, 70, p["name"], "serif", size, "text")
+    cv.hline(P, MCW - P, 86, "line")
+    for k, ln in enumerate(wrap(p["proof"], "sans", 14, MCW - 2 * P)):
+        cv.text(P, 112 + k * 20, ln, "sans", 14, "accent")
+    return cv
+
+
+def recognition_m(theme):
+    cv = Canvas(MW, 10, theme, "Recognition: " + "; ".join("%s — %s, %s" % r for r in RECOGNITION))
+    y0 = header_m(cv, "04", "Recognition")
+    rh = 66
+    for k, (big, title, sub) in enumerate(RECOGNITION):
+        top = y0 + k * rh
+        cv.text(0, top + 42, big, "serif", 25, "accent")
+        cv.text(106, top + 34, title, "sans-md", 15, "text")
+        cv.text(106, top + 54, sub, "sans", 13, "text3")
+        cv.hline(0, MW, top + rh, "line")
+    last, _ = cv.para(0, y0 + len(RECOGNITION) * rh + 32, ALSO, "sans", 13.5, maxw=MW, lh=21,
+                      fill="text3")
+    cv.h = int(last + 12)
+    return cv
+
+
+def toolkit_m(theme):
+    cv = Canvas(MW, 10, theme, "Toolkit: " + "; ".join("%s: %s" % (k, ", ".join(v)) for k, v in TOOLKIT))
+    y = header_m(cv, "05", "Toolkit")
+    size, sep = 15, "   ·   "
+    for k, items in TOOLKIT:
+        lines, cur = [], []
+        for it in items:
+            if cur and measure(sep.join(cur + [it]), "sans", size) > MW:
+                lines.append(cur)
+                cur = []
+            cur.append(it)
+        lines.append(cur)
+        y += 34
+        cv.text(0, y, k, "mono-md", 11, "text3", track=1.6, upper=True)
+        for li, ln in enumerate(lines):
+            x = 0
+            for j, it in enumerate(ln):
+                if j:
+                    x += cv.text(x, y + 28 + li * 25, sep, "sans", size, "line2")
+                x += cv.text(x, y + 28 + li * 25, it, "sans", size, "text")
+        y += 28 + (len(lines) - 1) * 25 + 20
+        cv.hline(0, MW, y, "line")
+    cv.h = int(y + 4)
+    return cv
+
+
+def footer_m(theme):
+    sub = wrap("Open to AI/ML engineering roles, research collaborations and serious open source.",
+               "sans", 14.5, MW - 40)
+    y = 130 + (len(sub) - 1) * 21 + 36
+    cv = Canvas(MW, int(y + 34), theme, "If being wrong is expensive, let's talk. Open to AI/ML "
+                "engineering roles, research collaborations and serious open source.")
+    cv.hline(MW / 2 - 20, MW / 2 + 20, 6, "accent")
+    cv.text(MW / 2, 58, "If being wrong is expensive,", "serif", 30, "text", anchor="middle")
+    cv.text(MW / 2, 96, "let’s talk.", "serif-it", 30, "accent", anchor="middle")
+    for i, ln in enumerate(sub):
+        cv.text(MW / 2, 130 + i * 21, ln, "sans", 14.5, "text2", anchor="middle")
+    cv.text(MW / 2, y, "HARSHALANDHALE9@GMAIL.COM", "mono", 10.5, "text3", track=1.2, anchor="middle")
+    cv.text(MW / 2, y + 20, "PUNE, INDIA   ·   IST, UTC+5:30", "mono", 10.5, "text3", track=1.2,
+            anchor="middle")
+    return cv
+
+
+# ════════════════════════════════════════════════════════════════════════════
 
 if __name__ == "__main__":
     out = []
@@ -458,6 +670,17 @@ if __name__ == "__main__":
         out.append(recognition(th).save("recognition.svg"))
         out.append(toolkit(th).save("toolkit.svg"))
         out.append(footer(th).save("footer.svg"))
+        # mobile variants
+        out.append(hero_m(th).save("m/hero.svg"))
+        out.append(principles_m(th).save("m/principles.svg"))
+        out.append(experience_m(th).save("m/experience.svg"))
+        out.append(work_m(th).save("m/work.svg"))
+        ch = card_m_height()
+        for i, p in enumerate(WORK):
+            out.append(card_m(th, i, p, ch).save("m/card-%s.svg" % p["key"]))
+        out.append(recognition_m(th).save("m/recognition.svg"))
+        out.append(toolkit_m(th).save("m/toolkit.svg"))
+        out.append(footer_m(th).save("m/footer.svg"))
     import os
     tot = sum(os.path.getsize(p) for p in out)
     print("wrote %d SVGs, %.0f KB total" % (len(out), tot / 1024))
