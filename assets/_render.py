@@ -18,7 +18,7 @@ CARD_W = 500      # project cards sit two to a row
 
 METRICS = [
     ("20K+", "Active users", "on the extension I ship"),
-    ("4", "Industry internships", "AI · ML · Software"),
+    ("4", "Internships", "Industry and research"),
     ("Winner", "DEVCLASH 2026", "National-level hackathon"),
     ("Top 2%", "NPTEL · LLMs", "IIT Delhi · AIR under 100"),
     ("Top 600", "Amazon ML Challenge", "of 1 lakh+ teams"),
@@ -26,37 +26,37 @@ METRICS = [
 
 PRINCIPLES = [
     ("Prove it, don't claim it.",
-     "A.E.G.I.S. won't open a pull request until it has executed the exploit it reports. "
-     "Unproven findings are discarded, never surfaced."),
+     "A.E.G.I.S. opens a pull request only after its exploit has actually run and passed a "
+     "deterministic check. Findings it couldn't exploit are never presented as proven."),
     ("Optimise the real cost.",
-     "Axiom is scored in rupees, not AUC. Blocking every COD order turns out worse than "
-     "doing nothing, so the threshold is set by cost."),
+     "Axiom picks its threshold by rupee cost on validation, not by AUC. Under its cost model, "
+     "blocking every COD order costs more than blocking none."),
     ("Know when to abstain.",
-     "Groundwork answers only from what it actually read. A calibrated “not found” "
-     "beats a fluent invention."),
+     "If no stored passage reaches 0.25 cosine similarity, Second Brain answers “Not in your "
+     "history” instead of guessing. It abstained on 5 of 5 out-of-history eval questions."),
     ("Publish the negative result.",
-     "P.R.I.S.M. v1 benchmarked as near-noise. I shipped the diagnostic, rebuilt it around "
-     "source attribution and marked the old claims superseded."),
+     "P.R.I.S.M. v1 scored boundary F1 0.40, near noise. I published the diagnostic, rebuilt "
+     "it around source attribution and marked the old claims superseded."),
 ]
 
 EXPERIENCE = [
+    dict(org="IIT Roorkee", role="NPTEL Winter Research Intern", when="Nov — Dec 2026",
+         where="In person · Roorkee", current=True,
+         desc="Selected for a four-week, in-person research internship under Prof. Gaurav Dixit, "
+              "through NPTEL's Winter Research Internship programme.",
+         tags=["Research", "NPTEL"]),
     dict(org="Funlingo", role="Software Engineer Intern", when="Aug 2026 — Now",
          where="Remote", current=True,
-         desc="Ship features end to end in a React Chrome extension used by 20K+ language "
-              "learners: dual-language subtitle sync, instant lookups, phrase detection, TTS and "
-              "Japanese word segmentation across 8 platforms including Netflix, Crunchyroll, "
-              "Hotstar, HBO Max and Apple TV+. Built the serverless plans and billing layer on "
-              "AWS Lambda with Stripe and Razorpay.",
-         tags=["React", "JavaScript", "Chrome extensions", "AWS Lambda", "Stripe", "Razorpay"]),
-    dict(org="SGRAMX", role="AI Engineer Intern", when="Jul 2026 — Now",
-         where="Remote · Pune", current=True,
-         desc="AI workflows for PharmX: evaluating, scoring and prioritising drug molecules, "
-              "turning multi-stakeholder criteria into structured, explainable rankings.",
-         tags=["Applied AI", "Scoring pipelines", "Drug discovery"]),
+         desc="Set up automated testing from scratch for a React Chrome extension used by 20K+ "
+              "language learners: 2,700+ Vitest unit tests across its caption parsers, Playwright "
+              "end-to-end tests on DRM-protected Netflix playback, and CI on every pull request. "
+              "Added Tubi, Bilibili and TED (8 to 11 streaming platforms), fixed a stored XSS and "
+              "cut the package from 22.5 MiB to 6.25 MiB. 54 merged pull requests.",
+         tags=["React", "JavaScript", "Chrome extensions", "Vitest", "Playwright", "GitHub Actions"]),
     dict(org="Ethara AI", role="LLM Post-Training Intern", when="Feb — May 2026",
          where="Remote · Gurugram",
-         desc="Post-trained domain-specific LLMs with SFT and DPO, raising reliability and "
-              "output quality through data curation, prompt optimisation and systematic evaluation.",
+         desc="Post-trained domain-specific LLMs with SFT and DPO: curated the training data, "
+              "optimised prompts and evaluated model outputs.",
          tags=["SFT", "DPO", "Data curation", "Evaluation"]),
     dict(org="Labmentix", role="ML Engineer Intern", when="Dec 2025 — Feb 2026",
          where="Remote · Bengaluru",
@@ -69,61 +69,62 @@ EDUCATION = dict(org="D. Y. Patil Institute of Technology", role="B.E. Computer 
 
 WORK = [
     dict(key="aegis", name="A.E.G.I.S.", cat="Autonomous security", live=True,
-         desc="Red-team agent that finds a vulnerability, executes the exploit to prove it's "
-              "real, patches it and opens the pull request — no human in the loop.",
-         proof="Fail-closed gates · Petri-net control · W3C traces",
-         stack=["Python", "FastAPI", "LLM agents", "Redis", "OpenTelemetry"]),
+         desc="Multi-agent pipeline that finds a vulnerability in a GitHub repo, proves it with "
+              "a working exploit, writes the fix and opens the pull request.",
+         proof="5/6 benchmark exploits verified · 128 tests in CI",
+         stack=["Python", "FastAPI", "GPT-4o", "React", "Docker"]),
     dict(key="prism", name="P.R.I.S.M.", cat="Forensic NLP", live=True,
-         desc="Catches stitched plagiarism — verbatim, paraphrased and translated — and "
-              "attributes every span to the source it was taken from.",
-         proof="Precision 1.00 · Recall 0.86 · FPR 0.00",
-         stack=["FastAPI", "spaCy", "HDBSCAN", "OpenAlex", "GPT-4o"]),
+         desc="Originality checker that finds copied, paraphrased and translated passages in a "
+              "manuscript and links each one to its source, with a confidence label.",
+         proof="Recall 0.90 at FPR 0.10 on STS-B · CI-gated",
+         stack=["Python", "FastAPI", "Sentence Transformers", "OpenAlex", "Docker"]),
     dict(key="axiom", name="Axiom", cat="Risk ML · Razorpay Buildathon",
-         desc="COD/RTO fraud risk manager optimised for rupees, not AUC: calibrated LightGBM, "
-              "SHAP reasons and a bounded Gemini agent behind an audit trail.",
-         proof="₹49,254 per 1k orders · −24% vs approve-all",
-         stack=["LightGBM", "SHAP", "Gemini", "FastAPI", "Next.js"]),
-    dict(key="groundwork", name="Groundwork", cat="Agentic AI · Research",
-         desc="Local-first browser agent built on calibrated grounding: act only on what's on "
-              "the page, answer only from what was read, abstain otherwise.",
-         proof="Risk-gated actions · on-device · own refusal benchmark",
-         stack=["Chrome MV3", "Transformers.js", "PGlite", "QLoRA", "Ollama"]),
+         desc="Cash-on-delivery risk engine: calibrated LightGBM with SHAP reasons, rules-first "
+              "risk bands and a bounded LLM agent that picks from a closed set of actions.",
+         proof="₹51,199 per 1k orders · −21% vs approve-all · synthetic",
+         stack=["LightGBM", "SHAP", "FastAPI", "Gemini", "Next.js"]),
+    dict(key="codequest", name="CodeQuest AI", cat="AI tutoring · Vortexa 2026", live=True,
+         desc="Python practice platform that judges every test in isolation, explains failures "
+              "in plain language and re-plans your missions around repeated mistakes.",
+         proof="316 backend tests · leak-checked hint ladder",
+         stack=["Python", "FastAPI", "Next.js", "Docker", "Chrome MV3"]),
     dict(key="incidentforge", name="IncidentForge", cat="RL environments · Meta × PyTorch",
-         desc="OpenEnv reinforcement-learning environment that trains LLMs to work as SREs, "
-              "diagnosing and remediating incidents across simulated microservices.",
-         proof="Custom action space · shaped rewards · curriculum",
-         stack=["Python", "OpenEnv", "PyTorch", "Reinforcement learning"]),
-    dict(key="reconciliation", name="Reconciliation Engine", cat="Distributed systems",
-         desc="Event-driven ledger reconciliation for out-of-order, delayed records from "
-              "mismatched sources, designed for replay and audit.",
-         proof="Ingest once · stream events · reconcile deterministically",
-         stack=["TypeScript", "Kafka", "PostgreSQL", "Docker"]),
+         desc="OpenEnv environment where an LLM agent works as on-call SRE across 15 incidents "
+              "in a simulated 7-service system, scored by a deterministic reward.",
+         proof="10-action space · shaped reward · curriculum",
+         stack=["Python", "OpenEnv", "FastAPI", "Pydantic", "Docker"]),
+    dict(key="secondbrain", name="Second Brain", cat="Browser RAG · Chrome MV3",
+         desc="Chrome extension that indexes the pages you read and answers questions about "
+              "them with citations; embeddings and vector search run in the browser.",
+         proof="Abstains below 0.25 similarity · 5/5 in eval",
+         stack=["TypeScript", "Transformers.js", "PGlite", "pgvector", "React"]),
 ]
 
 RECOGNITION = [
     ("Winner", "DEVCLASH 2026", "National-level hackathon · Open Track"),
     ("Top 2%", "NPTEL · Introduction to LLMs", "IIT Delhi · All-India Rank under 100"),
     ("#600", "Amazon ML Challenge", "Among 1 lakh+ competing teams"),
-    ("Selected", "AI Research Intern", "IIT Roorkee"),
+    ("300+", "DSA problems solved", "LeetCode · GeeksforGeeks"),
     ("$750", "Prototype Development Grant", "La Trobe University, Australia"),
     ("Top 5%", "NPTEL · Introduction to ML", "IIT Madras"),
     ("Finalist", "IBM · Meta × PyTorch · AMD", "National hackathons"),
     ("Lead", "Technical Lead", "Computer Society of India · DYPIT"),
 ]
-ALSO = ("Also: Machine Learning Specialization and PyTorch for Deep Learning (DeepLearning.AI) · "
-        "RAG Bootcamp with LangChain, LangGraph and LangSmith · 300+ DSA problems solved")
+ALSO = ("Certifications: Machine Learning Specialization and PyTorch for Deep Learning "
+        "(DeepLearning.AI) · Ultimate RAG Bootcamp with LangChain, LangGraph and LangSmith (Udemy) · "
+        "Full Stack Development (Apna College)")
 
 TOOLKIT = [
     ("Modeling", ["PyTorch", "Transformers", "PEFT", "SFT", "DPO", "QLoRA", "scikit-learn",
                   "LightGBM", "SHAP"]),
     ("LLM systems", ["LangChain", "LangGraph", "RAG", "Agents", "Evals", "OpenAI", "Claude",
                      "Gemini", "Ollama"]),
-    ("Data & retrieval", ["PostgreSQL", "pgvector", "MongoDB", "Pinecone", "FAISS", "ChromaDB",
-                          "Neo4j", "Redis", "Kafka"]),
+    ("Data & retrieval", ["PostgreSQL", "pgvector", "SQLite", "MongoDB", "FAISS", "ChromaDB",
+                          "Pinecone", "Neo4j"]),
     ("Backend", ["Python", "FastAPI", "Node.js", "Express", "Flask", "Java", "SQL", "REST"]),
     ("Frontend", ["React", "Next.js", "TypeScript", "Three.js", "Tailwind", "Chrome extensions"]),
-    ("Infra & MLOps", ["Docker", "Kubernetes", "AWS Lambda", "GitHub Actions", "MLflow",
-                       "OpenTelemetry"]),
+    ("Infra & testing", ["Docker", "GitHub Actions", "pytest", "Vitest", "Playwright", "Vercel",
+                         "Cloudflare Workers"]),
 ]
 
 # Causal attention map in the hero: rows are query tokens, columns keys.
@@ -160,8 +161,9 @@ def header(cv, idx, title, caption=None):
 def hero(theme):
     H = 508
     cv = Canvas(W, H, theme, "Harshal Andhale — AI Engineer. LLM post-training, agentic systems "
-                "and retrieval. Software Engineer at Funlingo, AI Engineer at SGRAMX. 20K+ users, "
-                "4 internships, DEVCLASH 2026 winner, NPTEL LLMs top 2%, Amazon ML Challenge top 600.")
+                "and retrieval. Software Engineer Intern at Funlingo, NPTEL research intern at IIT "
+                "Roorkee. 20K+ users, 4 internships, DEVCLASH 2026 winner, NPTEL LLMs top 2%, "
+                "Amazon ML Challenge top 600.")
     t = cv.t
     cv.defs += [
         '<pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">'
@@ -203,8 +205,8 @@ def hero(theme):
     x += cv.text(x, ny, "Software Engineer", "sans-md", 15, "text") + 6
     x += cv.text(x, ny, "@ Funlingo", "sans", 15, "text2") + 16
     x += cv.text(x, ny, "/", "sans", 15, "line2") + 16
-    x += cv.text(x, ny, "AI Engineer", "sans-md", 15, "text") + 6
-    cv.text(x, ny, "@ SGRAMX", "sans", 15, "text2")
+    x += cv.text(x, ny, "Research Intern", "sans-md", 15, "text") + 6
+    cv.text(x, ny, "@ IIT Roorkee", "sans", 15, "text2")
 
     # attention map
     n, cell, pitch = len(TOKENS), 23, 29

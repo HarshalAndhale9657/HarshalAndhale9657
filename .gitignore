@@ -11,3 +11,6 @@ readme-preview.html
 
 # Local screenshots
 image*.png
+
+# Python bytecode from the render scripts
+__pycache__/
